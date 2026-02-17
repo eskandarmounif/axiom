@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Axiom Physique-Chimie</title>
+  <style>
+    :root {
+      --bg: #f4f8ff;
+      --card: #ffffff;
+      --ink: #13213a;
+      --muted: #4b5d7b;
+      --line: rgba(19, 33, 58, 0.12);
+      --cyan: #00b7ff;
+      --orange: #ff8a2a;
+      --green: #31c27c;
+      --blue: #2f66ff;
+      --hero-a: #e7f7ff;
+      --hero-b: #fff4e8;
+      --hero-c: #e9fff4;
+      --shadow: 0 18px 45px rgba(29, 44, 74, 0.12);
+      --radius: 24px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #09101d;
+        --card: #101a2c;
+        --ink: #ecf2ff;
+        --muted: #aac0e6;
+        --line: rgba(236, 242, 255, 0.12);
+        --hero-a: #0f243a;
+        --hero-b: #2b1b13;
+        --hero-c: #10251c;
+        --shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Avenir Next", "Poppins", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .wrap {
+      width: min(1140px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 0 0 34px 34px;
+      background:
+        radial-gradient(circle at 15% 20%, var(--hero-a), transparent 60%),
+        radial-gradient(circle at 80% 20%, var(--hero-b), transparent 58%),
+        radial-gradient(circle at 45% 100%, var(--hero-c), transparent 60%),
+        linear-gradient(130deg, #f9fcff, #eef5ff);
+      padding: 72px 0 86px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .hero {
+        background:
+          radial-gradient(circle at 15% 20%, var(--hero-a), transparent 60%),
+          radial-gradient(circle at 80% 20%, var(--hero-b), transparent 58%),
+          radial-gradient(circle at 45% 100%, var(--hero-c), transparent 60%),
+          linear-gradient(130deg, #0a1220, #09101d);
+      }
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      filter: blur(20px);
+      opacity: 0.55;
+      animation: drift 12s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      background: radial-gradient(circle, rgba(0,183,255,.35), rgba(0,183,255,0));
+      top: -80px;
+      left: -40px;
+    }
+
+    .hero::after {
+      background: radial-gradient(circle, rgba(255,138,42,.35), rgba(255,138,42,0));
+      right: -30px;
+      bottom: -100px;
+      animation-delay: 1.8s;
+    }
+
+    @keyframes drift {
+      0%, 100% { transform: translate(0,0) scale(1); }
+      50% { transform: translate(16px,-14px) scale(1.08); }
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 38px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      font-size: 1.05rem;
+    }
+
+    .logo-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--orange));
+      box-shadow: 0 0 0 8px rgba(0, 183, 255, 0.12);
+    }
+
+    .badge {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.6);
+      backdrop-filter: blur(6px);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .badge { background: rgba(16, 26, 44, 0.75); }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5.5vw, 3.5rem);
+      line-height: 1.05;
+      margin: 0 0 16px;
+      letter-spacing: -0.5px;
+    }
+
+    .lead {
+      margin: 0;
+      max-width: 62ch;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.3vw, 1.14rem);
+    }
+
+    .cta-row {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      color: white;
+      background: linear-gradient(130deg, var(--blue), var(--cyan));
+      box-shadow: 0 12px 22px rgba(47, 102, 255, 0.35);
+    }
+
+    .btn-secondary {
+      color: var(--ink);
+      border-color: var(--line);
+      background: rgba(255,255,255,0.7);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .btn-secondary { background: rgba(16, 26, 44, 0.75); }
+    }
+
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -40px -40px auto;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(49,194,124,.28), rgba(49,194,124,0));
+      pointer-events: none;
+    }
+
+    .kpi {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .kpi div {
+      border-radius: 12px;
+      background: rgba(47, 102, 255, 0.08);
+      border: 1px solid var(--line);
+      padding: 10px;
+      text-align: center;
+    }
+
+    .kpi strong {
+      display: block;
+      font-size: 1.12rem;
+      color: var(--blue);
+    }
+
+    .mini-wave {
+      height: 76px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(to top, rgba(0,183,255,0.12), transparent 62%),
+        repeating-linear-gradient(90deg, transparent 0 16px, rgba(19,33,58,.05) 16px 17px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mini-wave::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 10% 55%, rgba(0,183,255,.55) 0 4px, transparent 5px),
+        radial-gradient(circle at 26% 46%, rgba(255,138,42,.55) 0 4px, transparent 5px),
+        radial-gradient(circle at 43% 58%, rgba(49,194,124,.55) 0 4px, transparent 5px),
+        radial-gradient(circle at 61% 42%, rgba(47,102,255,.55) 0 4px, transparent 5px),
+        radial-gradient(circle at 78% 57%, rgba(0,183,255,.55) 0 4px, transparent 5px);
+      animation: pulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: translateX(0); opacity: .85; }
+      50% { transform: translateX(6px); opacity: 1; }
+    }
+
+    section { padding: 54px 0; }
+    .title {
+      margin: 0 0 10px;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      letter-spacing: -0.2px;
+    }
+
+    .subtitle {
+      margin: 0 0 22px;
+      color: var(--muted);
+      max-width: 70ch;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 10px 26px rgba(20, 36, 64, 0.08);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 30px rgba(20, 36, 64, 0.14);
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #0f2742;
+      background: linear-gradient(90deg, #d6f4ff, #ffe7d0);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .tag { color: #ecf5ff; background: linear-gradient(90deg, rgba(0,183,255,.2), rgba(255,138,42,.2)); }
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1.03rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .levels {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .level {
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .level::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0,183,255,.08), transparent 55%);
+      pointer-events: none;
+    }
+
+    .level h3 { margin: 0 0 6px; }
+    .level p { margin: 0; color: var(--muted); }
+
+    .final {
+      text-align: center;
+      border-radius: 26px;
+      padding: 30px 16px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(120deg, rgba(47,102,255,.14), rgba(0,183,255,.1) 40%, rgba(49,194,124,.11));
+    }
+
+    .final p {
+      margin: 0 auto 18px;
+      max-width: 70ch;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 18px 0 24px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .grid,
+      .levels {
+        grid-template-columns: 1fr;
+      }
+
+      .hero { padding: 58px 0 74px; }
+      .kpi { grid-template-columns: 1fr 1fr 1fr; }
+    }
+
+    @media (max-width: 620px) {
+      .nav { margin-bottom: 24px; }
+      .badge { font-size: 0.74rem; }
+      .kpi { grid-template-columns: 1fr; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="nav">
+        <div class="brand">
+          <span class="logo-dot"></span>
+          <span>Axiom Physique-Chimie</span>
+        </div>
+        <span class="badge">Application Lycée • Seconde à Terminale</span>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <h1>Transformez le cours en <span style="color: var(--blue);">expérience interactive</span>.</h1>
+          <p class="lead">
+            Axiom rend la Physique‑Chimie visuelle, vivante et intuitive avec des simulations animées,
+            des mindmaps dynamiques et des modules conformes au programme français.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#decouvrir">Découvrir les modules</a>
+            <a class="btn btn-secondary" href="#contact">Demander une démo</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Aperçu Axiom">
+          <strong style="font-size:1.05rem;">Apprendre en manipulant</strong>
+          <div class="mini-wave" aria-hidden="true"></div>
+          <div class="kpi">
+            <div><strong>150+</strong><span>Simulations</span></div>
+            <div><strong>4</strong><span>Thèmes</span></div>
+            <div><strong>3</strong><span>Niveaux</span></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="decouvrir">
+      <div class="wrap">
+        <h2 class="title">Pourquoi Axiom ?</h2>
+        <p class="subtitle">Une plateforme pensée pour les élèves, les enseignants et la préparation au bac, avec un design moderne et des interactions engageantes.</p>
+        <div class="grid">
+          <article class="card">
+            <span class="tag">Pédagogie active</span>
+            <h3>Simulations captivantes</h3>
+            <p>Visualisez les phénomènes invisibles: RC, Kepler, thermodynamique, interférences, chimie des solutions et plus encore.</p>
+          </article>
+          <article class="card">
+            <span class="tag">Conforme programme</span>
+            <h3>Alignement officiel</h3>
+            <p>Contenus structurés par chapitres du programme français: compétences, notions clés et capacités expérimentales.</p>
+          </article>
+          <article class="card">
+            <span class="tag">Efficacité</span>
+            <h3>Préparation examens</h3>
+            <p>Modules d’entraînement, lecture de courbes, extraction de paramètres et scénarios proches des exercices du bac.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2 class="title">Pour chaque niveau</h2>
+        <p class="subtitle">Un parcours progressif de la Seconde à la Terminale, avec une navigation claire et des ressources visuelles puissantes.</p>
+        <div class="levels">
+          <article class="level">
+            <h3>Seconde</h3>
+            <p>Constitution de la matière, mouvement et interactions, ondes et signaux avec des représentations simples et concrètes.</p>
+          </article>
+          <article class="level">
+            <h3>Première</h3>
+            <p>Approfondissement: énergie, forces, titrages, optique, chimie organique et modules “Côté Maths” intégrés.</p>
+          </article>
+          <article class="level">
+            <h3>Terminale</h3>
+            <p>Simulations avancées, visualisations 3D, modèles quantitatifs, analyse fine et préparation ciblée au bac.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="final">
+          <h2 class="title" style="margin-top:0;">Prêt à dynamiser vos cours ?</h2>
+          <p>
+            Intégrez Axiom dans votre classe et offrez à vos élèves une approche moderne, interactive et mémorable de la Physique‑Chimie.
+          </p>
+          <div class="cta-row" style="justify-content:center;">
+            <a class="btn btn-primary" href="mailto:support@axiom-app.com?subject=Demande%20de%20demo%20Axiom">Contactez-nous</a>
+            <a class="btn btn-secondary" href="https://www.axiom-app.com" target="_blank" rel="noopener">Site officiel</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © Axiom Physique‑Chimie • Apprendre, manipuler, comprendre.
+  </footer>
+</body>
+</html>
